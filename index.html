@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1142919FinalTerm</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kurenaido&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<!-- 開場警告 -->
+<div id="warn" class="scr on vis">
+ <div class="wt"><svg class="tri" viewBox="0 0 24 22"><path d="M12 1 23 21H1Z" fill="#fc0"/><path d="M12 8v6M12 17v2" stroke="#000" stroke-width="2"/></svg><span>注意</span><svg class="tri" viewBox="0 0 24 22"><path d="M12 1 23 21H1Z" fill="#fc0"/><path d="M12 8v6M12 17v2" stroke="#000" stroke-width="2"/></svg></div>
+ <p class="wp">此遊戲為月亮計畫旗下作品之二創，<br>僅供個人遊玩，禁止用於商業行為</p>
+ <button id="ok" class="wb"><svg class="star" viewBox="-14 -14 28 28"><path d="M0-13 2-2 13 0 2 2 0 13-2 2-13 0-2-2Z" fill="#fff0b0"/></svg>確認<i></i></button>
+</div>
+<!-- 標題 -->
+<div id="title" class="scr"><h1>九路戰爭</h1><div id="tb"><button class="mb" data-a="go">進入遊戲</button><button class="mb" data-a="teach">遊戲教學</button><button class="mb" data-a="set">調整設定</button></div></div>
+<!-- 棋局 -->
+<div id="game" class="scr"><canvas id="c"></canvas><canvas id="mini" width="160" height="160"></canvas><button id="arrow" title="拿出平板">▲</button><div class="rb" id="rb"></div></div>
+<div id="blur"></div>
+<!-- 平板：設定 -->
+<div class="tab" id="st" data-b="1"><div class="scrn light"><div class="row"><b>總音量</b><input type="range" id="vm" min="0" max="100" value="60"></div><hr><div class="row"><b>背景音量</b><input type="range" id="vb" min="0" max="100" value="80"></div><hr><div class="row"><b>音效音量</b><input type="range" id="vs" min="0" max="100" value="80"></div></div><i class="dot"></i></div>
+<!-- 平板：教學 -->
+<div class="tab" id="tt" data-b="1"><div class="scrn light tx"><h3>遊戲教學</h3><p>你執黑先手，電腦執白。輪流點交叉點落子。</p><p>棋子周圍沒有空位（氣）就會被提走；不可自殺，也不可讓全盤回到先前出現過的局面。</p><p>雙方連續虛手後結算：數子法，黑貼 7.5 點，點數多者勝。</p><p>拖曳旋轉視角、滾輪縮放；直接點 3D 棋盤，或按下方箭頭拿出平板操作。</p></div><i class="dot"></i></div>
+<!-- 平板：棋局 -->
+<div class="tab big" id="gt"><div class="scrn"><canvas id="big" width="640" height="640"></canvas><div class="rb in" id="rb2"></div></div><i class="dot"></i></div>
+<div id="cf"><div><p>是否離開對局，回到標題畫面？</p><button class="mb" id="y">是</button><button class="mb" id="n">否</button></div></div>
+<div id="res"><div id="rt"></div><button class="mb" data-a="q2">回到標題</button></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="engine.js"></script>
+<script src="game.js"></script>
+</body></html>
