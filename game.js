@@ -79,23 +79,6 @@ g.add(s,w,c,f);g.position.set(x,0,z);sc.add(g)}
 [[-17,-12],[17,-13],[-18,6],[18,5],[-9,-18],[10,-18],[0,-21]].forEach(([x,z],i)=>candle(x,z,3+i%3*.8));
 const pl=new THREE.PointLight(0xffb060,.9,50);pl.position.set(0,6,-16);sc.add(pl);
 const hd=new THREE.Group(),hb=new THREE.Mesh(new THREE.ConeGeometry(1.6,5.2,5),M(0x0c0c10)),hh=sp(.7,0x0c0c10);hb.position.y=2.6;hh.position.y=5.6;hd.add(hb,hh);hd.position.set(0,0,-26);sc.add(hd);
-/* 角色（低面數，前方為 +z）。g=外層（位置/朝向），g.userData.m=模型（縮放/傾斜），arm=可動手臂 */
-function mk(c){const g=new THREE.Group(),m=new THREE.Group(),arm=new THREE.Group();g.add(m);g.userData.m=m;g.userData.arm=arm;
-const a=(o,x,y,z=0,p=m)=>{o.position.set(x,y,z);p.add(o);return o};
-a(cy(.62,.62,.08,c==1?0x2a2418:0x4a0f12,16),0,.04);arm.position.set(.48,1.25,0);m.add(arm);
-if(c==2){a(cy(.3,.46,1.15,0x7a1515),0,.65);a(bx(.22,.45,.05,0xeeeeee),0,1.0,.27);a(bx(.07,.3,.05,0x111111),0,.95,.3);
-a(cy(.1,.08,.7,0x8a1a1a,6),-.48,.9);a(sp(.1,0xe8d6d0),-.48,.5);
-a(sp(.42,0xb81d24,2),0,1.6);for(let k=0;k<14;k++){const t=k/14*PI*2,p=new THREE.Mesh(new THREE.ConeGeometry(.15,.5,6),M(k%2?0xd02a30:0xa52024));p.position.set(Math.sin(t)*.5,1.6+Math.cos(t)*.5,-.05);p.rotation.z=-t;m.add(p)}
-a(sp(.07,0xffffff,0),-.14,1.62,.38);a(sp(.07,0xffffff,0),.14,1.62,.38);a(bx(.5,.95,.1,0x0b0b0b),0,1.0,-.36);
-a(cy(.1,.08,.7,0x8a1a1a,6),0,-.35,0,arm);a(sp(.1,0xe8d6d0),0,-.72,0,arm);
-for(let k=0;k<4;k++){const w=cy(.05,.035,.7,0xc03030,4);w.position.set((k-1.5)*.05,-.95,.12+k*.04);w.rotation.x=-.35;arm.add(w)}}
-else{a(cy(.3,.46,1.25,0x15151a),0,.7);a(bx(.62,.7,.06,0x222228),0,1.0,-.34).rotation.x=-.15;
-for(let k=0;k<3;k++)a(bx(.06,.06,.05,0xc9a24a),.08,.95-k*.25,.3);a(bx(.2,.5,.05,0xeeeeee),0,1.1,.27);
-a(cy(.1,.08,.7,0x15151a,6),-.48,.9);a(sp(.1,0x8a8a8c),-.48,.5);
-a(sp(.3,0xd8d4cc,2),0,1.55);a(bx(.34,.12,.05,0x111111),0,1.55,.27);a(bx(.1,.75,.28,0xcfd2d8),-.3,1.4);a(bx(.1,.75,.28,0xcfd2d8),.3,1.4);a(bx(.5,.5,.12,0xb8bcc4),0,1.5,-.25);
-a(cy(.56,.56,.06,0x111111,10),0,1.84);a(cy(.33,.35,.55,0x111111,10),0,2.14);a(cy(.36,.36,.08,0xc9a24a,10),0,1.95);
-a(cy(.1,.08,.7,0x15151a,6),0,-.35,0,arm);a(sp(.1,0x8a8a8c),0,-.72,0,arm);a(cy(.035,.035,1.7,0x111111,6),0,-.75,.1,arm);a(sp(.07,0xc9a24a),0,.1,.1,arm)}
-m.scale.setScalar(1.4);g.traverse(o=>{if(o.material)o.material=o.material.clone()});return g}
 /* ================= 狀態與棋局 ================= */
 let B,hist,koR,turn,mvs,caps,passes,over,busy,ph,st=0,P={},hv=-1,hv2=-1;
 const big=$('#big'),mini=$('#mini'),D8=i=>[...NB[i],...DG[i]];
