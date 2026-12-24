@@ -1,5 +1,5 @@
 'use strict';
-const $=s=>document.querySelector(s),sl=ms=>new Promise(r=>setTimeout(r,ms)),S=2.24,KM=7.5,PI=Math.PI;
+const $=s=>document.querySelector(s),sl=ms=>new Promise(r=>setTimeout(r,ms)),S=2.24,KM=6.5,PI=Math.PI;
 /* ================= 音訊 ================= */
 const AC=new(window.AudioContext||window.webkitAudioContext)(),V={m:.6,b:.8,s:.8};
 const sb=AC.createGain(),dl=AC.createDelay(),fb=AC.createGain();
@@ -16,7 +16,7 @@ o:()=>ws(1),x:()=>ws(0),d:()=>{tn(196,0,.5,.3,'triangle');tn(98,0,.6,.3)}};
 const sfx=k=>{AC.resume();SF[k]()};
 // 取自影片的音效檔
 const SB={},oe=new Audio().canPlayType('audio/ogg; codecs=vorbis')?'.ogg':'.mp3';
-['eyeb','eyew','atkw','atkb','spike','nail'].forEach(n=>fetch('assets/sfx_'+n+oe).then(r=>r.arrayBuffer()).then(b=>AC.decodeAudioData(b)).then(d=>SB[n]=d).catch(()=>{}));
+['eyeb','eyew','atkw','atkb','spike','nail','domb','domw'].forEach(n=>fetch('assets/sfx_'+n+oe).then(r=>r.arrayBuffer()).then(b=>AC.decodeAudioData(b)).then(d=>SB[n]=d).catch(()=>{}));
 function sfxf(n,delay=0,g=1){setTimeout(()=>{const b=SB[n];if(!b)return;const s=AC.createBufferSource(),gn=AC.createGain();s.buffer=b;s.playbackRate.value=1+(Math.random()-.5)*.06;gn.gain.value=g;s.connect(gn);gn.connect(sb);s.start()},delay+Math.random()*30)}
 const BG={};[['title','Punctum'],['b1','Battle_Cp10_Enemy_1'],['b2','Battle_Cp10_Enemy_2'],['b3','Battle_Cp10_Enemy_3'],['end','StoryNervous']].forEach(([k,f])=>{
 const e=new Audio();e.src='assets/'+f+oe;e.loop=true;BG[k]={e,g:0,t:0}});
@@ -57,15 +57,20 @@ sc.add(new THREE.AmbientLight(0x9a8aa0,.95));const dlt=new THREE.DirectionalLigh
 const cam={az:0,el:.85,d:27,x:0,z:0};
 function ctex(w,f){const c=document.createElement('canvas');c.width=c.height=w;f(c.getContext('2d'),w);const t=new THREE.CanvasTexture(c);t.anisotropy=4;return t}
 const nx=i=>(i-4)*S;
-const bt=ctex(1024,(x,w)=>{const T=w/10;
-for(let a=0;a<10;a++)for(let b=0;b<10;b++){x.fillStyle=(a+b)%2?'#6a2c28':'#c9b48b';x.fillRect(a*T,b*T,T,T);
+const bt=ctex(1024,(x,w)=>{const T=w/8;
+for(let a=0;a<8;a++)for(let b=0;b<8;b++){x.fillStyle=(a+b)%2?'#6a2c28':'#c9b48b';x.fillRect(a*T,b*T,T,T);
 x.strokeStyle='rgba(40,18,14,.55)';x.lineWidth=5;x.strokeRect(a*T+2,b*T+2,T-4,T-4);x.strokeStyle='rgba(255,240,200,.18)';x.lineWidth=1.5;x.strokeRect(a*T+8,b*T+8,T-16,T-16)}
-let g=x.createRadialGradient(150,300,10,150,300,520);g.addColorStop(0,'rgba(255,190,90,.35)');g.addColorStop(1,'rgba(255,190,90,0)');x.fillStyle=g;x.fillRect(0,0,w,w);
+let g=x.createRadialGradient(150,300,10,150,300,520);g.addColorStop(0,'rgba(255,190,90,.3)');g.addColorStop(1,'rgba(255,190,90,0)');x.fillStyle=g;x.fillRect(0,0,w,w);
 for(let i=0;i<46;i++){const px=Math.random()*w,py=Math.random()*w,r=14+Math.random()*(i<6?170:60);g=x.createRadialGradient(px,py,0,px,py,r);g.addColorStop(0,'rgba(70,10,8,.6)');g.addColorStop(1,'rgba(70,10,8,0)');x.fillStyle=g;x.fillRect(px-r,py-r,2*r,2*r)}
-g=x.createRadialGradient(512,512,330,512,512,740);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.7)');x.fillStyle=g;x.fillRect(0,0,w,w);
+g=x.createRadialGradient(512,512,380,512,512,740);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.55)');x.fillStyle=g;x.fillRect(0,0,w,w);
 x.fillStyle='rgba(250,232,170,.9)';x.strokeStyle='rgba(20,8,6,.8)';x.lineWidth=2;
-for(let i=0;i<9;i++)for(let j=0;j<9;j++){const px=(i+1)*T,py=(j+1)*T;x.beginPath();x.moveTo(px,py-9);x.lineTo(px+9,py);x.lineTo(px,py+9);x.lineTo(px-9,py);x.closePath();x.fill();x.stroke()}});
-const brd=new THREE.Mesh(new THREE.PlaneGeometry(10*S,10*S),new THREE.MeshLambertMaterial({map:bt}));brd.rotation.x=-PI/2;sc.add(brd);
+for(let i=0;i<9;i++)for(let j=0;j<9;j++){const px=i*T,py=j*T;x.beginPath();x.moveTo(px,py-9);x.lineTo(px+9,py);x.lineTo(px,py+9);x.lineTo(px-9,py);x.closePath();x.fill();x.stroke()}});
+const brd=new THREE.Mesh(new THREE.PlaneGeometry(8*S,8*S),new THREE.MeshLambertMaterial({map:bt}));brd.rotation.x=-PI/2;sc.add(brd);
+/* 棋盤邊框 */
+{const W=S*.95,H=.34,L=4*S,fm=new THREE.MeshPhongMaterial({color:0x2b1511,shininess:25}),gd=new THREE.MeshPhongMaterial({color:0xcaa650,shininess:70}),bx2=(w,h,d,x,y,z,m)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);sc.add(o)};
+for(const s of[-1,1]){bx2(8*S+2*W,H,W,0,H/2-.02,s*(L+W/2),fm);bx2(W,H,8*S,s*(L+W/2),H/2-.02,0,fm);
+bx2(8*S+.1,.03,.07,0,H,s*(L+.04),gd);bx2(.07,.03,8*S+.1,s*(L+.04),H,0,gd);bx2(8*S+2*W-.1,.03,.07,0,H,s*(L+W-.06),gd);bx2(.07,.03,8*S+2*W-.1,s*(L+W-.06),H,0,gd);
+bx2(W*.5,.05,W*.5,s*(L+W/2),H+.02,s*(L+W/2),gd);bx2(W*.5,.05,W*.5,s*(L+W/2),H+.02,-s*(L+W/2),gd)}}
 const ft=ctex(512,(x,w)=>{x.fillStyle='#08080a';x.fillRect(0,0,w,w);for(let i=0;i<220;i++){x.fillStyle=`hsl(${200+Math.random()*80},${Math.random()*20}%,${4+Math.random()*11}%)`;x.fillRect((Math.random()*16|0)*32,(Math.random()*16|0)*32,32*(1+(Math.random()*2|0)),32)}
 x.fillStyle='#8cf4';for(let i=0;i<14;i++)x.fillRect(Math.random()*w,(Math.random()*16|0)*32,Math.random()*80,2)});
 ft.wrapS=ft.wrapT=THREE.RepeatWrapping;ft.repeat.set(7,7);
@@ -88,10 +93,13 @@ const post=m=>RW.forEach(w=>w.postMessage(m));
 const best=()=>Promise.all(RW.map(w=>new Promise(r=>{w.onmessage=e=>r(e.data);w.postMessage({t:'get'})}))).then(rs=>{const a={};
 rs.forEach(l=>l.forEach(([m,n,w])=>{(a[m]=a[m]||[m,0,0]);a[m][1]+=n;a[m][2]+=w}));return Object.values(a).sort((x,y)=>y[1]-x[1])});
 const IW=new Image(),IB=new Image();IW.src='assets/icon_w.png';IB.src='assets/icon_b.png';
-const FX2={eyes:[],dom:[]};
+const FX2={eyes:[],dom:[]},ILT=new THREE.TextureLoader().load('assets/forbid.png'),ILS={},IL2=new Image();IL2.src='assets/forbid.png';let ILL=new Set();
+function updIllegal(){ILL=new Set();if(!B||over||turn!=1)return;for(let i=0;i<81;i++)if(!B[i]&&!tm(i,1))ILL.add(i)}
+const showIL=()=>turn==1&&!busy&&!over;
 function dr(cvs,full){const x=cvs.getContext('2d'),w=cvs.width,cx=w/2,T=w/12.4,az=cam.az,tm=performance.now()/1000,cs=Math.cos(az),sn=Math.sin(az);
 x.clearRect(0,0,w,w);x.fillStyle='#0d0a0e';x.fillRect(0,0,w,w);x.save();x.translate(cx,cx);x.rotate(az);
 for(let a=0;a<8;a++)for(let b=0;b<8;b++){x.fillStyle=(a+b)%2?'#6a2c28':'#c9b48b';x.fillRect((a-4)*T,(b-4)*T,T,T);x.strokeStyle='rgba(40,18,14,.6)';x.lineWidth=Math.max(1,T/16);x.strokeRect((a-4)*T,(b-4)*T,T,T)}
+x.strokeStyle='#2b1511';x.lineWidth=T*.45;x.strokeRect(-4*T-T*.22,-4*T-T*.22,8*T+T*.44,8*T+T*.44);x.strokeStyle='#caa650';x.lineWidth=Math.max(1,T/18);x.strokeRect(-4*T-T*.02,-4*T-T*.02,8*T+T*.04,8*T+T*.04);
 x.fillStyle='rgba(250,232,170,.9)';const d=T*.12;
 for(let i=0;i<9;i++)for(let j=0;j<9;j++){x.beginPath();x.moveTo(nx(i)/S*T,nx(j)/S*T-d);x.lineTo(nx(i)/S*T+d,nx(j)/S*T);x.lineTo(nx(i)/S*T,nx(j)/S*T+d);x.lineTo(nx(i)/S*T-d,nx(j)/S*T);x.fill()}
 const P2=i=>[nx(i%9)/S*T,nx(i/9|0)/S*T],glow=(i,r,col,al)=>{const[px,py]=P2(i),g=x.createRadialGradient(px,py,0,px,py,r);g.addColorStop(0,`rgba(${col},${al})`);g.addColorStop(1,`rgba(${col},0)`);x.fillStyle=g;x.fillRect(px-r,py-r,2*r,2*r)};
@@ -101,11 +109,12 @@ for(const i of dm.pts)for(const j of NB[i])if(j>i&&dm.pts.includes(j)){const a=P
 for(const e of FX2.eyes)for(const i of e.pts)glow(i,T*(.75+.1*Math.sin(tm*3+i)),e.c==1?'255,224,130':'240,70,50',.6);
 if(hv2>=0&&!B[hv2])glow(hv2,T*.8,'255,235,170',.55+.15*Math.sin(tm*5))}
 x.restore();
+if(full&&showIL())for(const i of ILL){const[px,py]=P2(i),X=cx+px*cs-py*sn,Y=cx+px*sn+py*cs,z=T*.62;x.globalAlpha=.9;if(IL2.complete)x.drawImage(IL2,X-z/2,Y-z/2,z,z);x.globalAlpha=1}
 for(let i=0;i<81;i++)if(B[i]){const[px,py]=P2(i),X=cx+px*cs-py*sn,Y=cx+px*sn+py*cs,z=T*1.05,im=B[i]==1?IB:IW;x.imageSmoothingEnabled=z<150;if(im.complete)x.drawImage(im,X-z/2,Y-z/2,z,z)}}
 const refresh=()=>{dr(mini,false);dr(big,true)};
 function arrow(){$('#arrow').classList.toggle('dis',!!(busy||over||turn!=1))}
 function newGame(){for(const k in P)sc.remove(P[k]);P={};B=new Int8Array(81);hist=new Set([B.join('')]);koR=-1;turn=1;mvs=caps=passes=0;ph=1;over=false;busy=false;st=0;
-Object.assign(cam,{az:0,el:.85,d:27,x:0,z:0});clearFx&&clearFx();refresh();arrow();post({t:'set',b:[...B],c:1,ko:-1})}
+Object.assign(cam,{az:0,el:.85,d:27,x:0,z:0});clearFx&&clearFx();ILL=new Set();refresh();arrow();post({t:'set',b:[...B],c:1,ko:-1})}
 function tm(i,c){if(B[i]||i==koR)return null;const t=B.slice(),cap=mv(t,i,c);if(!cap||hist.has(t.join('')))return null;return{t,cap,ko:KO}}
 function commit(i,c,r){B=r.t;hist.add(B.join(''));koR=r.ko;mvs++;caps+=r.cap.length;passes=0;
 if(ph<3&&(mvs>=36||caps>=8)){ph=3;bgm('b3')}else if(ph<2&&mvs>=12&&caps>=3){ph=2;bgm('b2')}}
@@ -123,24 +132,24 @@ const rg=new THREE.Mesh(new THREE.RingGeometry(.4,.6,16),new THREE.MeshBasicMate
 rg.rotation.x=-PI/2;rg.position.set(g.position.x,.06,g.position.z);sc.add(rg);tw(o,{s:2.8,a:0},600,()=>{rg.scale.set(o.s,o.s,o.s);rg.material.opacity=o.a}).then(()=>sc.remove(rg));
 await sl(300);await tw(cam,sv,650);
 const pre=B.slice();for(const k of r.cap)pre[k]=3-c;
-if(syncFx(pre))await sl(1000);
+{const w=syncFx(pre);if(w)await sl(w==2?1800:1000)}
 if(r.cap.length)await capPhase(c,r);
 syncFx(B)}
 async function ply(i,vt){if(busy||over||turn!=1)return;const r=tm(i,1);if(!r){sfx('h');return}
 busy=true;arrow();if(vt)await ct(gt);await act(i,1,r);post({t:'adv',m:i,b:[...B],c:2,ko:koR});
-await comp();if(!over&&vt)ot(gt);busy=false;arrow()}
+await comp();if(!over&&vt)ot(gt);busy=false;arrow();updIllegal()}
 async function comp(){turn=2;await sl(3000);let m=-1,r;for(const k of await best()){r=tm(k[0],2);if(r){m=k[0];break}}
 if(m<0){passes++;refresh();if(passes>=2){await fin();return}turn=1;post({t:'set',b:[...B],c:1,ko:koR});return}
 await act(m,2,r);post({t:'adv',m,b:[...B],c:1,ko:koR});turn=1}
 async function pp(){if(busy||over||turn!=1)return;busy=true;arrow();const w=gt.classList.contains('open');if(w)await ct(gt);
 passes++;refresh();if(passes>=2){await fin();return}
 const e=ar(rm(B));if(e[1]+KM>e[0]){passes++;await fin();return}
-post({t:'set',b:[...B],c:2,ko:koR});await comp();if(w&&!over)ot(gt);busy=false;arrow()}
+post({t:'set',b:[...B],c:2,ko:koR});await comp();if(w&&!over)ot(gt);busy=false;arrow();updIllegal()}
 function dead(b){const o=new Float32Array(81),K=100;for(let k=0;k<K;k++){const a=ro(b.slice(),1,-1)[2];for(let i=0;i<81;i++)o[i]+=a[i]==1?1:a[i]==2?-1:0}
 return[...Array(81).keys()].filter(i=>b[i]&&(b[i]==1?o[i]<-.6*K:o[i]>.6*K))}
 function rm(b){const t=b.slice();for(const k of dead(b))t[k]=0;return t}
 async function fin(){over=true;turn=0;busy=true;arrow();bgm('end');const d=dead(B);for(const k of d)B[k]=0;refresh();await kill(d);syncFx(B);
-const a=ar(B),df=a[0]-a[1]-KM;$('#rt').innerHTML=`<h2>${df>0?'你獲勝':'電腦獲勝'}</h2>黑 ${a[0]} 點　白 ${a[1]} 點 ＋ 貼目 ${KM}<br>相差 ${Math.abs(df)} 點`;$('#res').classList.add('on')}
+const a=ar(B),df=a[0]-a[1]-KM;$('#rt').innerHTML=`<h2>${df>0?'你獲勝':'電腦獲勝'}</h2>黑 ${a[0]} 點　白 ${a[1]} 點 ＋ 貼目 ${KM}<br>相差 ${Math.abs(df)} 點`;$('#res').classList.add('on');updIllegal()}
 /* ================= 操作 ================= */
 let dg=null;const pn=new THREE.Plane(new THREE.Vector3(0,1,0),0),rc=new THREE.Raycaster(),pt=new THREE.Vector3();
 function pick3(e){rc.setFromCamera({x:e.clientX/innerWidth*2-1,y:-(e.clientY/innerHeight)*2+1},cm);
@@ -168,8 +177,9 @@ let lt=performance.now(),laz=null;
 (function loop(t){requestAnimationFrame(loop);const dt=Math.min(.05,(t-lt)/1000);lt=t;const c=Math.cos(cam.el);
 cm.position.set(cam.x+cam.d*c*Math.sin(cam.az),cam.d*Math.sin(cam.el),cam.z+cam.d*c*Math.cos(cam.az));cm.lookAt(cam.x,.6,cam.z);
 flames.forEach((f,i)=>{f.scale.set(1,1+.25*Math.sin(t/90+i*2),1)});pl.intensity=.8+.15*Math.sin(t/110);
-hg.visible=hv>=0&&B&&!B[hv];if(hg.visible){hg.position.x=nx(hv%9);hg.position.z=nx(hv/9|0);hg.material.opacity=.6+.25*Math.sin(t/180)}
+hg.visible=hv>=0&&B&&!B[hv]&&!ILL.has(hv);if(hg.visible){hg.position.x=nx(hv%9);hg.position.z=nx(hv/9|0);hg.material.opacity=.6+.25*Math.sin(t/180)}
 for(const k in P){const u=P[k],d=((u.userData.ty-u.rotation.y+PI)%(2*PI)+2*PI)%(2*PI)-PI;u.rotation.y+=d*.1}
 if(typeof fxTick=='function')fxTick(dt,t);
+for(let i=0;i<81;i++){let sp=ILS[i];const on=B&&ILL.has(i)&&showIL();if(on&&!sp){sp=ILS[i]=new THREE.Sprite(new THREE.SpriteMaterial({map:ILT,transparent:true,opacity:.9}));sp.scale.set(1.3,1.3,1);sc.add(sp)}if(sp){sp.visible=on;if(on)sp.position.set(nx(i%9),3.3+.12*Math.sin(t/400+i),nx(i/9|0))}}
 if(B){if(laz!=cam.az){laz=cam.az;dr(mini,false)}if(gt.classList.contains('open'))dr(big,true)}
 R.render(sc,cm)})(0);

@@ -1,5 +1,4 @@
 'use strict';
-console.log('models.js 版本：黑棋重製 v2');
 /* 高面數角色模型：幾何合併成少數 Mesh（頂點上色），模型只建立一次，之後共用 */
 const V3=THREE.Vector3,M4=THREE.Matrix4,Cc=THREE.Color;
 const pr=(g,col,x=0,y=0,z=0,rx=0,ry=0,rz=0,sx=1,sy=1,sz=1,jit=0)=>({g,col:new Cc(col),jit,m:new M4().compose(new V3(x,y,z),new THREE.Quaternion().setFromEuler(new THREE.Euler(rx,ry,rz)),new V3(sx,sy,sz))});

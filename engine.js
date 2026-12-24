@@ -34,7 +34,7 @@ function it(){if(!RT)return;let n=RT;
 while(!n.un.length&&n.ch.length){let bs=null,bv=-9;const l=Math.log(n.n+1);
 for(const k of n.ch){const be=Math.sqrt(400/(3*k.n+400)),v=(1-be)*k.w/k.n+be*(k.rn?k.rw/k.rn:.5)+.12*Math.sqrt(l/k.n);if(v>bv){bv=v;bs=k}}n=bs}
 if(n.un.length){const m=n.un.pop(),b=n.b.slice();mv(b,m,n.c);const k=nd(b,3-n.c,KO,m,n);n.ch.push(k);n=k}
-AM[1].fill(0);AM[2].fill(0);const r=ro(n.b.slice(),n.c,n.ko,AM),w=r[0]-r[1]-7.5>0?1:2;
+AM[1].fill(0);AM[2].fill(0);const r=ro(n.b.slice(),n.c,n.ko,AM),w=r[0]-r[1]-6.5>0?1:2;
 for(let x=n;x;x=x.p){if(x.m>=0)AM[3-x.c][x.m]=1;x.n++;if(w==3-x.c)x.w++;const p=x.p;
 if(p)for(const s of p.ch)if(AM[p.c][s.m]){s.rn++;if(w==p.c)s.rw++}}}
 // ---- Worker：玩家思考時電腦就持續搜尋（樹重用）----
